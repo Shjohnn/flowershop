@@ -23,12 +23,12 @@ routerAdmin.get("/check-me", flowershopController.checkAuthSession);
 //product
  routerAdmin.get(
     "/product/all", 
-    flowershopController.verifyRestuarant,
+    flowershopController.verifyFlowerShop,
     productController.getAllProducts
 );
  routerAdmin.post(
     "/product/create", 
-    flowershopController.verifyRestuarant,
+    flowershopController.verifyFlowerShop,
     // uploadProductImage.single('productImage'),
     makeUploader("products").array('productImages', 5),
     productController.createNewProduct);

@@ -1,84 +1,74 @@
-
 console.log("Products frontend javascript file");
 
-$(function (){
-    $(".product-collection").on("change",() => {
-        const selectedValue = $(".product-collection").val();
-        if (selectedValue === "DRINK"){
-            $("#product-collection").hide();
-            $("#product-volume").show();
-        } else {
-            $("#product-volume").hide();
-            $("#product-collection").show();
-        };
-    });
+$(function () {
+  $("#process-btn").on("click", () => {
+    $(".product-form").slideToggle(300);
+    $("#process-btn").hide();
+  });
 
-    $("#process-btn").on("click", () =>{
-        $(".dish-container").slideToggle(500);
-        $("#process-btn").css("display","none")
-    });
+  $("#cancel-btn").on("click", () => {
+    $(".product-form").slideToggle(200);
+    $("#process-btn").show();
+  });
 
-        $("#cancel-btn").on("click", () =>{
-        $(".dish-container").slideToggle(100);
-        $("#process-btn").css("display","flex")
-    });
-    $(".new-product-status").on("change", async function(e) {
-        const id = e.target.id;
-        const productStatus = $(`#${id}.new-product-status`).val();
+  $(".new-product-status").on("change", async function () {
+    const id = this.id;
+    const productStatus = $(this).val();
 
-        try {
-            const response = await axios.post(`/admin/product/${id}`, { productStatus: productStatus });
-            const result = response.data;
-            if(result.data) {
-                console.log("Product has been updated!");
-                $(".new-product-status").blur();
-            } else alert("Product update failed!");
-        } catch(err) {
-            console.error(err);
-            alert("Product update failed!")
-        }
-    });
+    try {
+      const response = await axios.post(`/admin/product/${id}`, {
+        productStatus: productStatus,
+      });
+      const result = response.data;
+      if (result.data) {
+        console.log("Product has been updated!");
+        $(this).blur();
+      } else alert("Product update failed!");
+    } catch (err) {
+      console.error(err);
+      alert("Product update failed!");
+    }
+  });
 });
 
-function validateForm(){
-    const productName = $(".product-name").val()
-    const productPrice = $(".product-price").val()
-    const productLeftCount = $(".product-left-count").val()
-    const productCollection = $(".product-collection").val()
-    const productDesc = $(".product-desc").val()
-    const productStatus = $(".product-status").val()
+function validateForm() {
+  const productName = $(".product-name").val();
+  const productPrice = $(".product-price").val();
+  const productLeftCount = $(".product-left-count").val();
+  const productCollection = $(".product-collection").val();
+  const productSize = $(".product-size").val();
+  const productDesc = $(".product-desc").val();
+  const productStatus = $(".product-status").val();
 
-    
-    if (productName === "" ||
-        productPrice ==="" ||
-        productLeftCount ==="" ||
-        productCollection === ""||
-        productDesc === ""||
-        productCollection === ""||
-        productStatus === ""
-    ) {
-        alert ("Please fill all details");
-        return false
-    } else return true
-
-
+  if (
+    productName === "" ||
+    productPrice === "" ||
+    productLeftCount === "" ||
+    productCollection === "" ||
+    productSize === "" ||
+    productDesc === "" ||
+    productStatus === ""
+  ) {
+    alert("Please fill all details");
+    return false;
+  }
+  return true;
 }
 
 function previewFileHandler(input, order) {
-    const imgClassName = input.className;
-    console.log("input:", input)
-    const file = $(`.${imgClassName}`).get(0).files[0];
-    const fileType = file['type']
-    const validImage = ["image/jpg","image/jpeg", "image/png"];
-    if (! validImage.includes(fileType)) {
-                alert( "please insert only jpg, jpeg, png")
-            } else {
-                if (file){
-                    const reader = new FileReader();
-                    reader.onload = function () {
-                        $(`#image-section-${order}`).attr("src",reader.result);
-                    };
-                    reader.readAsDataURL(file);
-                }
-            }
+  const file = input.files[0];
+  if (!file) return; // user cancelled the file dialog
+
+  const validImage = ["image/jpg", "image/jpeg", "image/png"];
+  if (!validImage.includes(file.type)) {
+    alert("Please insert only jpg, jpeg, png");
+    input.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function () {
+    $(`#image-section-${order}`).attr("src", reader.result);
+  };
+  reader.readAsDataURL(file);
 }

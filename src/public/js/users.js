@@ -1,27 +1,20 @@
-
 console.log("Users frontend javascript file");
 
-$(function() {
-$(".member-status").on("change", function(e){
-    const id = e.target.id;
-    
-    const   memberStatus =$(`#${id}.member-status`).val();
+$(function () {
+  $(".member-status").on("change", function () {
+    const _id = this.id;
+    const memberStatus = $(this).val();
+    const select = $(this);
 
-    //todo axios
-    axios.post("/admin/user/edit", {
-        _id:id,
-        memberStatus:memberStatus,
-    })
-    .then(response => {
-        const result = response.data;
-
-        if(result.data){
-            //userupdated
-            $(".member-status").blur();
-        }else alert("User update failed !!!")
-    })
-    .catch(err=>{
-        alert("User update failed !!! ")
-    });
-})
-})
+    axios
+      .post("/admin/user/edit", { _id: _id, memberStatus: memberStatus })
+      .then((response) => {
+        if (response.data.data) {
+          select.blur();
+        } else alert("User update failed !!!");
+      })
+      .catch(() => {
+        alert("User update failed !!!");
+      });
+  });
+});

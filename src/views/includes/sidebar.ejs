@@ -1,0 +1,59 @@
+<% const isMember = (typeof member !== 'undefined') && member; %>
+<% const current = (typeof active !== 'undefined') ? active : ''; %>
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="/admin">
+    <img src="/img/icon.jpeg" alt="Flower Shop logo" />
+    <span>Flower Shop</span>
+  </a>
+
+  <ul class="sidebar-nav">
+    <li>
+      <a class="sidebar-link <%= current === 'home' ? 'active' : '' %>" href="/admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+    </li>
+
+    <% if (!isMember) { %>
+    <li>
+      <a class="sidebar-link <%= current === 'signup' ? 'active' : '' %>" href="/admin/signup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+        <span>Signup</span>
+      </a>
+    </li>
+    <li>
+      <a class="sidebar-link <%= current === 'login' ? 'active' : '' %>" href="/admin/login">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+        <span>Login</span>
+      </a>
+    </li>
+    <% } else { %>
+    <li>
+      <a class="sidebar-link <%= current === 'products' ? 'active' : '' %>" href="/admin/product/all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>Products</span>
+      </a>
+    </li>
+    <li>
+      <a class="sidebar-link <%= current === 'users' ? 'active' : '' %>" href="/admin/user/all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Users</span>
+      </a>
+    </li>
+    <% } %>
+  </ul>
+
+  <% if (isMember) { %>
+  <div class="sidebar-footer">
+    <a
+      class="sidebar-link"
+      href="/admin/logout"
+      onclick="return confirm('Do you want to logout?')"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+      <span>Logout</span>
+    </a>
+  </div>
+  <% } %>
+</aside>

@@ -58,7 +58,7 @@ class MemberService {
             throw new Errors(HttpCode.UNATHORIZED, Message.WRONG_PASSWORD);
         }
 
-          return await this.memberModel.findById(member._id).lean().exec();
+        return await this.memberModel.findById(member._id).lean().exec();
 
     }
 

@@ -21,7 +21,7 @@ export enum ProductStatus {
 
 export enum ProductCollection {
   BOUQUET = "BOUQUET",       // buketlar
-  ROSE = "ROSE",             // atirgullar
+  FLOWER = "FLOWER",             // gullar
   POTTED = "POTTED",         // tuvakdagi o'simliklar
   GIFT_BOX = "GIFT_BOX",     // gul qutilari
   WEDDING = "WEDDING",       // to'y kompozitsiyalari

@@ -1,67 +1,67 @@
-.home-container {
-  position: relative;
-  width: auto;
-  height: auto;
-  min-height: 100%;
+.hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.hero img {
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #d1fae5;
+}
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.shortcut-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  background: linear-gradient(-45deg, #110303f0, #dd6d04, #011c1afc, #7a6868);
-}
-
-.home-container a {
+  gap: 8px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: var(--radius);
+  color: var(--text);
   text-decoration: none;
-  color: #000000;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.home-container .nav-item a {
-  color: #e3c08d;
+.shortcut-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  color: var(--text);
+  text-decoration: none;
 }
 
-.home-container .nav-item a.disabled {
-  color: #898071;
+.shortcut-card svg {
+  width: 28px;
+  height: 28px;
+  color: var(--pink-600);
 }
 
-.home-container .navigation-menu {
-  position: relative;
-  z-index: 10000;
-  color: #efefee;
-  font-size: 40px;
-  font-family: monospace;
+.shortcut-card strong {
+  font-size: 20px;
 }
 
-.home-container .animation-frame {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 55px;
-}
-
-.home-container .animation-wrapper {
-  position: relative;
-  width: 775px;
-  height: 775px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.home-container .sphere-animation {
-  position: relative;
-  width: 580px;
-  height: 580px;
-}
-
-.home-container .sphere path {
-  fill: url(#sphereGradient);
-  stroke-width: 1px;
-  stroke: rgba(80, 80, 80, 0.35);
-  backface-visibility: hidden;
-}
-
-@media (min-width: 500px) {
-  .sphere path {
-    stroke-width: 0.4px;
-  }
+.shortcut-card span {
+  color: var(--muted);
 }
